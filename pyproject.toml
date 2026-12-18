@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipping-document-checklist"
+version = "0.1.0"
+description = "Generate indicative export shipping document checklists by destination and cargo type"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Adarsh Tiwari", email = "adarsh@bricsocean.com" }]
+keywords = ["shipping", "export", "logistics", "checklist", "freight-forwarding", "bill-of-lading"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+doc-checklist = "shipping_document_checklist.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
